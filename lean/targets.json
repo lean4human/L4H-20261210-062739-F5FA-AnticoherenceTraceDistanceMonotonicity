@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062739-F5FA-AnticoherenceTraceDistanceMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ be an integer, let $1\\le t\\le N$ be an integer, and let $\\rho$ be a density operator on the spin-$N/2$ space $\\mathcal H_{N/2}$. Identify this space with the symmetric subspace of $N$ qubits. Write $\\rho_S$ for the embedded state and $\\rho_t=\\operatorname{Tr}_{N-t}(\\rho_S)$ for its $t$-qubit reduction, viewed on the symmetric subspace $\\mathcal H_{t/2}$. Put $M_t=I_{t+1}/(t+1)$ and define\n$$\nK_t=\\max_{\\sigma\\in\\mathcal D(\\mathcal H_{t/2})}\\|\\sigma-M_t\\|_1,\n\\qquad\n\\mathcal A_t^{T,d_1}(\\rho)=1-\\frac{\\|\\rho_t-M_t\\|_1}{K_t}.\n$$\nDoes every $\\mathrm{SU}(2)$-covariant quantum channel $\\Phi$ on $\\mathcal H_{N/2}$ satisfy\n$$\n\\mathcal A_t^{T,d_1}(\\Phi(\\rho))\\ge \\mathcal A_t^{T,d_1}(\\rho)\n$$\nfor all such $N$, $t$, and $\\rho$?",
+          "title": "Denis–Lacaille–Martin–Serrano-Ensástiga question on trace-distance anticoherence",
+          "value": "Axiom (T4) asks whether a covariant channel acting on the full spin state can increase the trace-norm distance of its reduced state from the maximally mixed state."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 1$、$1\\le t\\le N$ 为整数，$\\rho$ 是自旋 $N/2$ 空间 $\\mathcal H_{N/2}$ 上的密度算符。将该空间等同于 $N$ 个量子比特的对称子空间。记嵌入后的态为 $\\rho_S$，并记 $\\rho_t=\\operatorname{Tr}_{N-t}(\\rho_S)$ 为约化到 $t$ 个量子比特的态，视为对称子空间 $\\mathcal H_{t/2}$ 上的算符。设 $M_t=I_{t+1}/(t+1)$，定义\n$$\nK_t=\\max_{\\sigma\\in\\mathcal D(\\mathcal H_{t/2})}\\|\\sigma-M_t\\|_1,\n\\qquad\n\\mathcal A_t^{T,d_1}(\\rho)=1-\\frac{\\|\\rho_t-M_t\\|_1}{K_t}.\n$$\n对所有上述 $N$、$t$ 和 $\\rho$，以及自旋空间 $\\mathcal H_{N/2}$ 上的每个 $\\mathrm{SU}(2)$ 协变量子信道 $\\Phi$，是否都有\n$$\n\\mathcal A_t^{T,d_1}(\\Phi(\\rho))\\ge \\mathcal A_t^{T,d_1}(\\rho) \\,?\n$$",
+          "title": "Denis–Lacaille–Martin–Serrano-Ensástiga 的迹距离反相干性单调性问题",
+          "value": "公理 (T4) 所检验的是，在整个自旋态上施加协变信道之后，约化态到最大混合态的迹范数距离是否可能增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jérôme Denis",
+          "Tara Lacaille",
+          "John Martin",
+          "Eduardo Serrano-Ensástiga"
+        ],
+        "locator": "Printed and PDF p. 5, §III.A.2, right column, paragraph immediately after Proposition 2 beginning “We also find numerical evidence”. Equations (21)–(24) give the normalized Schatten-distance candidate.",
+        "path": "README.md",
+        "prior_credit": "Denis, Lacaille, Martin, and Serrano-Ensástiga proved (T4) for the Schatten 2-norm in Proposition 2 and left the trace-distance case open. TrureTuring’s fixed Lean theorem gives a covariant spin-four counterexample at order seven.",
+        "revision": "3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
+        "sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09"
+      },
+      "state": "preparing",
+      "target_digest": "4b8f1e710ef74edc362508763b8bdd2822f974691ea4c97fccbd6e7feadd0aa7"
+    }
+  }
 }
