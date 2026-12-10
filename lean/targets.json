@@ -24,6 +24,30 @@
           "value": "公理 (T4) 所检验的是，在整个自旋态上施加协变信道之后，约化态到最大混合态的迹范数距离是否可能增大。"
         }
       },
+      "review": {
+        "boundary_cases": "The order begins at t=1 and includes t=N. The latter is the full spin state, and the definition of reduction for t>N is unreachable under the target hypotheses.",
+        "correspondence": {
+          "conclusion": "The target requires the normalized candidate at the output to be at least its value at the input, with identical order and reference state.",
+          "correspondence": "Normalized Dicke coordinates implement the symmetric embeddings. The compact density set identifies maximum with supremum. Density matrices span the operator algebra, giving the equivalence of the two covariance formulations.",
+          "definitions": "Eq. (1) supplies the qubit reduction. Eqs. (21)–(24) give the maximally mixed reference, the normalizer over reduced-space densities and the normalized trace-distance candidate.",
+          "hypotheses": "Definition 2, Eqs. (7)–(8) and footnote 2 require a covariant CPTP channel on the full spin space and a density input at every order from 1 to N.",
+          "reviewer": "site-review-HFszY6OTsslLPbMbpc9ygraZBdSLkxlKHGO0GYJskFY",
+          "scope": "The freeze covers the universal mixed-state Schatten-one question. Proposition 2 establishes the Schatten-two result. Fidelity monotonicity and fixed-purity extremal orders occupy separate parts of the paper.",
+          "source_statement": "The paragraph immediately after Proposition 2 in §III.A.2, p. 5 leaves (T4) open for the trace-distance case p=1 after reporting numerical evidence."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its own spin action, partial trace, norm, normalizer and channel predicate. The attributed matrix-map tensor construction follows Alex Meiburg’s Physlib implementation via TrureTuring.",
+        "domains": "The spin-N/2 and spin-t/2 matrix dimensions are N+1 and t+1. Positivity and trace one select the density operators, and complex linearity fixes the channel domain.",
+        "evidence": {
+          "audit_sha256": "1ccaa7c791c35df8e320505f05e720cbd42e7475d881aeca9e7d59c31a585662",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ece4f78723ca90b9ade12fb01a75ec39a3341dd48db95772eddd51e03ef5b064"
+        },
+        "nonvacuity": "The identity channel and maximally mixed input are admissible. The reduced reference differs from a rank-one projection in every dimension t+1, so the normalizer is positive.",
+        "preparer": "site-publication-3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
+        "reviewer": "site-review-HFszY6OTsslLPbMbpc9ygraZBdSLkxlKHGO0GYJskFY",
+        "source_sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09",
+        "target_digest": "4b8f1e710ef74edc362508763b8bdd2822f974691ea4c97fccbd6e7feadd0aa7"
+      },
       "source": {
         "authors": [
           "Jérôme Denis",
@@ -37,7 +61,7 @@
         "revision": "3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
         "sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b8f1e710ef74edc362508763b8bdd2822f974691ea4c97fccbd6e7feadd0aa7"
     }
   }

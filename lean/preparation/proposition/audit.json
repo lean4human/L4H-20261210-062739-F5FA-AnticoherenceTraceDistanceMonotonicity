@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At t=1 the reduction has dimension two. At t=N it is the full spin state in its chosen coordinates. The domain includes N=1.",
+      "clause": "spin-state-domain",
+      "conclusion": "For each state and order in this domain the claim compares the same total anticoherence formula before and after the channel.",
+      "definitions": "The (N+1)-dimensional spin space has complex matrices indexed by Fin (n + 1) in normalized Dicke coordinates.",
+      "dependencies": "Paper §II.A and Eq. (1) identify the symmetric spin sector. Definition 2 and footnote 2 supply the state and order domains.",
+      "hypotheses": "The clauses 1 ≤ n, 1 ≤ t and t ≤ n implement the order range and the state must be positive semidefinite with trace one.",
+      "nonvacuity": "The maximally mixed density and the identity channel supply admissible data for each allowed size and order.",
+      "quantifiers": "The source covers every positive integer N and every integer order from 1 through N, with a universal density-state binder.",
+      "scope_and_credit": "The four authors state the mixed-state question. The routine pure-state restriction mentioned in footnote 2 is absent from the mixed-state claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t=N, the right tensor factor contains the single empty string and the reduction represents the full density.",
+      "clause": "symmetric-qubit-reduction",
+      "conclusion": "The reduced matrix denotes the operator ρ_t on the symmetric t-qubit sector from Eq. (1), with dimension t+1.",
+      "definitions": "The computational indices split into t and N−t bits. The right partial trace is compressed to the normalized t-qubit Dicke basis.",
+      "dependencies": "The target uses its normalized Dicke isometry, the explicit append equivalence and the diagonal sum over the right factor.",
+      "hypotheses": "The guard t ≤ n permits the append equivalence. Positivity and unit trace follow for the reductions of admissible input and output states.",
+      "nonvacuity": "A normalized Dicke density embeds in the symmetric sector, so the stated partial trace is defined on concrete admissible inputs.",
+      "quantifiers": "The reduction is used at every admissible t and for every input density and its channel output at that N.",
+      "scope_and_credit": "The embedding and reduction are from Denis, Lacaille, Martin and Serrano-Ensástiga, §II.A, Eq. (1) and its following text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm is zero at the zero matrix. In the candidate this occurs when its reduced density equals the maximally mixed reference.",
+      "clause": "density-and-trace-norm",
+      "conclusion": "The norm in the candidate and its normalizer is the sum of singular values, as obtained by taking p=1 in Eq. (24).",
+      "definitions": "The full trace norm is the trace of the positive square root of XᴴX. The trace is real for that positive matrix.",
+      "dependencies": "The functional-calculus square root applied to the positive Gram matrix has eigenvalues equal to the singular values.",
+      "hypotheses": "Density operators satisfy positivity and trace one. These constraints occur both in the normalizer and in the state binder of the target.",
+      "nonvacuity": "The reference matrix and every rank-one orthogonal projection belong to the density set in each dimension t+1 with t≥1.",
+      "quantifiers": "The trace norm applies to matrix differences for every state under comparison, and the normalizer ranges over all reduced-space densities.",
+      "scope_and_credit": "Paper Eqs. (23)–(24) fix the Schatten-one convention. The frozen notation uses the unscaled norm prescribed by those equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the maximally mixed reduced state the value is one. At t=1 the reduced space has dimension two and the positive normalizer is defined.",
+      "clause": "normalized-candidate",
+      "conclusion": "The candidate is one minus the reduced-state distance to the reference divided by the common order-specific normalizer.",
+      "definitions": "The reference is I/(t+1), and Lean takes the real supremum of exactly the trace-norm distances maximized in Eq. (21).",
+      "dependencies": "This clause uses the trace-norm and reduction definitions and the finite-dimensional compactness argument for the maximum in the paper.",
+      "hypotheses": "The finite-dimensional density set is compact and nonempty, and the trace norm is continuous, so the maximum and supremum agree.",
+      "nonvacuity": "A rank-one orthogonal projection has trace-norm distance 2t/(t+1) from the reference, which is strictly positive for every permitted t.",
+      "quantifiers": "For each order t the normalizer ranges over every density on the spin-t/2 space and is shared by both sides of the inequality.",
+      "scope_and_credit": "The normalized distance construction and its maximally mixed reference are credited to the paper, §III.A.2, Eqs. (21)–(24).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete positivity condition includes k=1. The k=0 ancillary case has only the zero matrix and imposes a trivial condition.",
+      "clause": "covariant-quantum-channel",
+      "conclusion": "The equality states that the channel commutes with conjugation by the spin representation, as in Definition 2, Eq. (7).",
+      "definitions": "The rotation is the N-fold tensor power of a defining SU(2) matrix restricted to the symmetric sector by the normalized Dicke isometry.",
+      "dependencies": "Density operators span the operator algebra over ℂ by spectral decomposition and Hermitian decomposition. Both sides of Eq. (7) are complex-linear in X.",
+      "hypotheses": "Lean types the map as complex-linear, requires positivity after tensoring with the identity in each finite ancilla size, and requires trace preservation.",
+      "nonvacuity": "The identity map on the spin matrix algebra preserves positivity after every amplification, preserves trace and is covariant.",
+      "quantifiers": "The claim quantifies over every input-output channel on the fixed spin sector and tests covariance for every group element and operator.",
+      "scope_and_credit": "Definition 2 and Eq. (7) credit the source authors for the covariant channel condition. The freeze expresses it on the full matrix algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes t=N, with trace-norm contraction for the full density under the unital covariant channel in Lemma 1.",
+      "clause": "monotonicity-direction",
+      "conclusion": "The formula states A(Φ(ρ))≥A(ρ), and the Lean inequality writes A(ρ)≤A(φ ρ). The two orders express nondecrease.",
+      "definitions": "Both sides evaluate the same Schatten-one candidate at an input or a channel output, using the same order and normalizer.",
+      "dependencies": "The mathematical obligation is Definition 2, Eq. (8), evaluated with the candidate of Eqs. (21)–(24) at p=1.",
+      "hypotheses": "The channel must be covariant and CPTP. The input is positive semidefinite and has trace one, and the output is therefore a density.",
+      "nonvacuity": "The density and channel families are inhabited and the quantity is well defined for all orders in the domain.",
+      "quantifiers": "Every allowed N, t, channel and input density is bound in the same universal claim as the T4 question.",
+      "scope_and_credit": "The 2026 paper leaves this case open after Proposition 2. The later pinned TrureTuring declaration result establishes the negation at N=8 and t=7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ece4f78723ca90b9ade12fb01a75ec39a3341dd48db95772eddd51e03ef5b064",
+  "repository": "lean4human/L4H-20261210-062739-F5FA-AnticoherenceTraceDistanceMonotonicity",
+  "reviewer_operation": "site-review-HFszY6OTsslLPbMbpc9ygraZBdSLkxlKHGO0GYJskFY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv:2605.29436v1, §III.A.2, p. 5 explicitly leaves the p=1 case of (T4) open after Proposition 2. Equations (21)–(24) specify the candidate, §II.A Eq. (1) specifies its reduced state, and Definition 2 with Eqs. (7)–(8) and footnote 2 specifies the channels, direction and full mixed-state order range. The six anchored clauses account for the domain, reduction, trace norm and density constraint, normalization, channel hypothesis and comparison in the frozen manuscript and target. The independent fidelity question is located at §III.A.3 and the fixed-purity extremum at §V.B.",
+  "source_digest": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09",
+  "target_id": "proposition"
+}

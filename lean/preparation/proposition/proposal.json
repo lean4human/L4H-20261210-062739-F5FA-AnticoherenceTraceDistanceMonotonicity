@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ be an integer, let $1\\le t\\le N$ be an integer, and let $\\rho$ be a density operator on the spin-$N/2$ space $\\mathcal H_{N/2}$. Identify this space with the symmetric subspace of $N$ qubits.",
+      "id": "spin-state-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ t : ℕ, 1 ≤ t → t ≤ n →\n    ∀ φ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ →ₗ[ℂ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      TraceAnticoherence.IsCovariantChannel φ →\n    ∀ ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 →\n        TraceAnticoherence.anticoherence t ρ ≤ TraceAnticoherence.anticoherence t (φ ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_S$ for the embedded state and $\\rho_t=\\operatorname{Tr}_{N-t}(\\rho_S)$ for its $t$-qubit reduction, viewed on the symmetric subspace $\\mathcal H_{t/2}$.",
+      "id": "symmetric-qubit-reduction",
+      "lean_fragment": "noncomputable def TraceAnticoherence.reducedState {n : ℕ} (t : ℕ)\n    (ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : Matrix (Fin (t + 1)) (Fin (t + 1)) ℂ :=\n  if ht : t ≤ n then\n    let e : (Fin t → Fin 2) × (Fin (n - t) → Fin 2) ≃ (Fin n → Fin 2) :=\n      (Fin.appendEquiv t (n - t)).trans\n        (Equiv.cast (congrArg (fun m => Fin m → Fin 2) (Nat.add_sub_of_le ht)))\n    (TraceAnticoherence.dickeIsometry t)ᴴ *\n      TraceAnticoherence.partialTraceRight\n        ((TraceAnticoherence.dickeIsometry n * ρ * (TraceAnticoherence.dickeIsometry n)ᴴ).submatrix e e) *\n      TraceAnticoherence.dickeIsometry t\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\mathcal D(\\mathcal H)$ consists of the positive semidefinite trace-one operators on $\\mathcal H$. The norm $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$ is the full Schatten $1$-norm.",
+      "id": "density-and-trace-norm",
+      "lean_fragment": "noncomputable def TraceAnticoherence.traceNorm {m n R : Type*} [Fintype m] [Fintype n]\n    [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nnoncomputable def TraceAnticoherence.maximallyMixed (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / (d : ℝ)) • 1\n\nnoncomputable def TraceAnticoherence.normalizer (t : ℕ) : ℝ :=\n  sSup {d : ℝ | ∃ σ : Matrix (Fin (t + 1)) (Fin (t + 1)) ℂ,\n    σ.PosSemidef ∧ σ.trace = 1 ∧ d = TraceAnticoherence.traceNorm\n      (σ - TraceAnticoherence.maximallyMixed (t + 1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $M_t=I_{t+1}/(t+1)$ and define\n$$\nK_t=\\max_{\\sigma\\in\\mathcal D(\\mathcal H_{t/2})}\\|\\sigma-M_t\\|_1,\n\\qquad\n\\mathcal A_t^{T,d_1}(\\rho)=1-\\frac{\\|\\rho_t-M_t\\|_1}{K_t}.\n$$",
+      "id": "normalized-candidate",
+      "lean_fragment": "noncomputable def TraceAnticoherence.maximallyMixed (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / (d : ℝ)) • 1\n\nnoncomputable def TraceAnticoherence.normalizer (t : ℕ) : ℝ :=\n  sSup {d : ℝ | ∃ σ : Matrix (Fin (t + 1)) (Fin (t + 1)) ℂ,\n    σ.PosSemidef ∧ σ.trace = 1 ∧ d = TraceAnticoherence.traceNorm\n      (σ - TraceAnticoherence.maximallyMixed (t + 1))}\n\nnoncomputable def TraceAnticoherence.anticoherence {n : ℕ} (t : ℕ)\n    (ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : ℝ :=\n  1 - TraceAnticoherence.traceNorm (TraceAnticoherence.reducedState t ρ -\n    TraceAnticoherence.maximallyMixed (t + 1)) / TraceAnticoherence.normalizer t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel $\\Phi$ is complex-linear, completely positive, and trace-preserving on operators on $\\mathcal H_{N/2}$. For each $u\\in\\mathrm{SU}(2)$, let $U$ be the restriction of $u^{\\otimes N}$ to the symmetric subspace. Covariance requires $\\Phi(UXU^\\dagger)=U\\Phi(X)U^\\dagger$ for every such $u$ and every operator $X$ on $\\mathcal H_{N/2}$.",
+      "id": "covariant-quantum-channel",
+      "lean_fragment": "def TraceAnticoherence.IsCovariantChannel {n : ℕ}\n    (φ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ →ₗ[ℂ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : Prop :=\n  (∀ k : ℕ, ∀ ⦃x : Matrix (Fin (n + 1) × Fin k) (Fin (n + 1) × Fin k) ℂ⦄, x.PosSemidef →\n    (TraceAnticoherence.kron φ (LinearMap.id : Matrix (Fin k) (Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin k) (Fin k) ℂ) x).PosSemidef) ∧\n  (∀ x, (φ x).trace = x.trace) ∧\n  ∀ (u : Matrix.specialUnitaryGroup (Fin 2) ℂ)\n    (x : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ),\n    φ (TraceAnticoherence.spinAction n u * x * (TraceAnticoherence.spinAction n u)ᴴ) =\n      TraceAnticoherence.spinAction n u * φ x * (TraceAnticoherence.spinAction n u)ᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every $\\mathrm{SU}(2)$-covariant quantum channel $\\Phi$ on $\\mathcal H_{N/2}$ satisfy\n$$\n\\mathcal A_t^{T,d_1}(\\Phi(\\rho))\\ge \\mathcal A_t^{T,d_1}(\\rho)\n$$\nfor all such $N$, $t$, and $\\rho$?",
+      "id": "monotonicity-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ t : ℕ, 1 ≤ t → t ≤ n →\n    ∀ φ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ →ₗ[ℂ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      TraceAnticoherence.IsCovariantChannel φ →\n    ∀ ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 →\n        TraceAnticoherence.anticoherence t ρ ≤ TraceAnticoherence.anticoherence t (φ ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target registers the full universal monotonicity claim for the normalized Schatten-one candidate with the mixed-state range of orders and all covariant quantum channels.",
+      "credit": "Jérôme Denis, Tara Lacaille, John Martin and Eduardo Serrano-Ensástiga leave the trace-distance question open after Proposition 2 in arXiv:2605.29436v1. The later fixed TrureTuring declaration provides the spin-four refutation.",
+      "motivation": "Axiom (T4) asks whether the reduced-state trace-norm distance from the maximally mixed state can increase when covariant noise acts on the full spin space.",
+      "statement": "Let $N\\ge 1$ be an integer, let $1\\le t\\le N$ be an integer, and let $\\rho$ be a density operator on the spin-$N/2$ space $\\mathcal H_{N/2}$. Identify this space with the symmetric subspace of $N$ qubits. Write $\\rho_S$ for the embedded state and $\\rho_t=\\operatorname{Tr}_{N-t}(\\rho_S)$ for its $t$-qubit reduction, viewed on the symmetric subspace $\\mathcal H_{t/2}$. Put $M_t=I_{t+1}/(t+1)$ and define\n$$\nK_t=\\max_{\\sigma\\in\\mathcal D(\\mathcal H_{t/2})}\\|\\sigma-M_t\\|_1,\n\\qquad\n\\mathcal A_t^{T,d_1}(\\rho)=1-\\frac{\\|\\rho_t-M_t\\|_1}{K_t}.\n$$\nDoes every $\\mathrm{SU}(2)$-covariant quantum channel $\\Phi$ on $\\mathcal H_{N/2}$ satisfy\n$$\n\\mathcal A_t^{T,d_1}(\\Phi(\\rho))\\ge \\mathcal A_t^{T,d_1}(\\rho)\n$$\nfor all such $N$, $t$, and $\\rho$?",
+      "title": "Denis–Lacaille–Martin–Serrano-Ensástiga question on trace-distance anticoherence"
+    },
+    "zh": {
+      "contribution": "冻结目标登记归一化 Schatten 一范数候选量的全称单调性命题，覆盖混合态的完整阶数范围和所有协变量子信道。",
+      "credit": "Jérôme Denis、Tara Lacaille、John Martin 和 Eduardo Serrano-Ensástiga 在 arXiv:2605.29436v1 的命题 2 后将此情形留作开放问题。TrureTuring 的后续固定声明以自旋四的实例给出否证。",
+      "motivation": "公理 (T4) 追问全自旋空间上的协变噪声是否可能增大约化态到最大混合态的迹范数距离。",
+      "statement": "设 $N\\ge 1$、$1\\le t\\le N$ 为整数，$\\rho$ 是自旋 $N/2$ 空间 $\\mathcal H_{N/2}$ 上的密度算符。将该空间等同于 $N$ 个量子比特的对称子空间。记嵌入后的态为 $\\rho_S$，并记 $\\rho_t=\\operatorname{Tr}_{N-t}(\\rho_S)$ 为约化到 $t$ 个量子比特的态，视为对称子空间 $\\mathcal H_{t/2}$ 上的算符。设 $M_t=I_{t+1}/(t+1)$，定义\n$$\nK_t=\\max_{\\sigma\\in\\mathcal D(\\mathcal H_{t/2})}\\|\\sigma-M_t\\|_1,\n\\qquad\n\\mathcal A_t^{T,d_1}(\\rho)=1-\\frac{\\|\\rho_t-M_t\\|_1}{K_t}.\n$$\n对所有上述 $N$、$t$ 和 $\\rho$，以及自旋空间 $\\mathcal H_{N/2}$ 上的每个 $\\mathrm{SU}(2)$ 协变量子信道 $\\Phi$，是否都有\n$$\n\\mathcal A_t^{T,d_1}(\\Phi(\\rho))\\ge \\mathcal A_t^{T,d_1}(\\rho) \\,?\n$$",
+      "title": "Denis–Lacaille–Martin–Serrano-Ensástiga 的迹距离反相干性单调性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062739-F5FA-AnticoherenceTraceDistanceMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The order begins at t=1 and includes t=N. The latter is the full spin state, and the definition of reduction for t>N is unreachable under the target hypotheses.",
+    "correspondence": {
+      "conclusion": "The target requires the normalized candidate at the output to be at least its value at the input, with identical order and reference state.",
+      "correspondence": "Normalized Dicke coordinates implement the symmetric embeddings. The compact density set identifies maximum with supremum. Density matrices span the operator algebra, giving the equivalence of the two covariance formulations.",
+      "definitions": "Eq. (1) supplies the qubit reduction. Eqs. (21)–(24) give the maximally mixed reference, the normalizer over reduced-space densities and the normalized trace-distance candidate.",
+      "hypotheses": "Definition 2, Eqs. (7)–(8) and footnote 2 require a covariant CPTP channel on the full spin space and a density input at every order from 1 to N.",
+      "reviewer": "site-review-HFszY6OTsslLPbMbpc9ygraZBdSLkxlKHGO0GYJskFY",
+      "scope": "The freeze covers the universal mixed-state Schatten-one question. Proposition 2 establishes the Schatten-two result. Fidelity monotonicity and fixed-purity extremal orders occupy separate parts of the paper.",
+      "source_statement": "The paragraph immediately after Proposition 2 in §III.A.2, p. 5 leaves (T4) open for the trace-distance case p=1 after reporting numerical evidence."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its own spin action, partial trace, norm, normalizer and channel predicate. The attributed matrix-map tensor construction follows Alex Meiburg’s Physlib implementation via TrureTuring.",
+    "domains": "The spin-N/2 and spin-t/2 matrix dimensions are N+1 and t+1. Positivity and trace one select the density operators, and complex linearity fixes the channel domain.",
+    "nonvacuity": "The identity channel and maximally mixed input are admissible. The reduced reference differs from a rank-one projection in every dimension t+1, so the normalizer is positive.",
+    "preparer": "site-publication-3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
+    "reviewer": "site-review-HFszY6OTsslLPbMbpc9ygraZBdSLkxlKHGO0GYJskFY",
+    "source_sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09",
+    "target_digest": "4b8f1e710ef74edc362508763b8bdd2822f974691ea4c97fccbd6e7feadd0aa7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jérôme Denis",
+      "Tara Lacaille",
+      "John Martin",
+      "Eduardo Serrano-Ensástiga"
+    ],
+    "locator": "Printed and PDF p. 5, §III.A.2, right column, paragraph immediately after Proposition 2 beginning “We also find numerical evidence”. Equations (21)–(24) give the normalized Schatten-distance candidate.",
+    "path": "README.md",
+    "prior_credit": "Denis, Lacaille, Martin, and Serrano-Ensástiga proved (T4) for the Schatten 2-norm in Proposition 2 and left the trace-distance case open. TrureTuring’s fixed Lean theorem gives a covariant spin-four counterexample at order seven.",
+    "revision": "3ef4ce2d086bf550be0e1a4fb50aa5c002d7b23a",
+    "sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09"
+  },
+  "source_digest": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09",
+  "sources": {
+    "README.md": {
+      "sha256": "c0a3818d12b1463387a2990e7915ee38f1dc0dbe0be9b9c0dddadd5c85526a09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nnoncomputable def TraceAnticoherence.dickeIsometry (n : ℕ) :\n    Matrix (Fin n → Fin 2) (Fin (n + 1)) ℂ :=\n  fun x r => if (∑ k, (x k).val) = r.val then\n    (Real.sqrt (n.choose r.val : ℝ) : ℂ)⁻¹ else 0\n\ndef TraceAnticoherence.tensorOp {n : ℕ} (M : Fin n → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, M i (x i) (y i)\n\nnoncomputable def TraceAnticoherence.spinAction (n : ℕ)\n    (u : Matrix.specialUnitaryGroup (Fin 2) ℂ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (TraceAnticoherence.dickeIsometry n)ᴴ *\n    TraceAnticoherence.tensorOp (fun _ : Fin n => u.val) *\n    TraceAnticoherence.dickeIsometry n\n\nnoncomputable def TraceAnticoherence.partialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\nnoncomputable def TraceAnticoherence.reducedState {n : ℕ} (t : ℕ)\n    (ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : Matrix (Fin (t + 1)) (Fin (t + 1)) ℂ :=\n  if ht : t ≤ n then\n    let e : (Fin t → Fin 2) × (Fin (n - t) → Fin 2) ≃ (Fin n → Fin 2) :=\n      (Fin.appendEquiv t (n - t)).trans\n        (Equiv.cast (congrArg (fun m => Fin m → Fin 2) (Nat.add_sub_of_le ht)))\n    (TraceAnticoherence.dickeIsometry t)ᴴ *\n      TraceAnticoherence.partialTraceRight\n        ((TraceAnticoherence.dickeIsometry n * ρ * (TraceAnticoherence.dickeIsometry n)ᴴ).submatrix e e) *\n      TraceAnticoherence.dickeIsometry t\n  else 0\n\nnoncomputable def TraceAnticoherence.traceNorm {m n R : Type*} [Fintype m] [Fintype n]\n    [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nnoncomputable def TraceAnticoherence.maximallyMixed (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / (d : ℝ)) • 1\n\nnoncomputable def TraceAnticoherence.normalizer (t : ℕ) : ℝ :=\n  sSup {d : ℝ | ∃ σ : Matrix (Fin (t + 1)) (Fin (t + 1)) ℂ,\n    σ.PosSemidef ∧ σ.trace = 1 ∧ d = TraceAnticoherence.traceNorm\n      (σ - TraceAnticoherence.maximallyMixed (t + 1))}\n\nnoncomputable def TraceAnticoherence.anticoherence {n : ℕ} (t : ℕ)\n    (ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : ℝ :=\n  1 - TraceAnticoherence.traceNorm (TraceAnticoherence.reducedState t ρ -\n    TraceAnticoherence.maximallyMixed (t + 1)) / TraceAnticoherence.normalizer t\n\n/-- Tensor product of linear matrix maps in the matrix-unit bases.\n    This construction follows Alex Meiburg's Physlib implementation via TrureTuring. -/\nnoncomputable def TraceAnticoherence.kron {A B C D R : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [Fintype D] [DecidableEq C]\n    [CommSemiring R]\n    (f : Matrix A A R →ₗ[R] Matrix B B R) (g : Matrix C C R →ₗ[R] Matrix D D R) :\n    Matrix (A × C) (A × C) R →ₗ[R] Matrix (B × D) (B × D) R :=\n  let tensorMatrix := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n    (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D))\n    (TensorProduct.map f g)\n  let reindexed := Matrix.reindex (Equiv.prodProdProdComm B B D D)\n    (Equiv.prodProdProdComm A A C C) tensorMatrix\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C)) (Matrix.stdBasis R (B × D) (B × D)) reindexed\n\ndef TraceAnticoherence.IsCovariantChannel {n : ℕ}\n    (φ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ →ₗ[ℂ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : Prop :=\n  (∀ k : ℕ, ∀ ⦃x : Matrix (Fin (n + 1) × Fin k) (Fin (n + 1) × Fin k) ℂ⦄, x.PosSemidef →\n    (TraceAnticoherence.kron φ (LinearMap.id : Matrix (Fin k) (Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin k) (Fin k) ℂ) x).PosSemidef) ∧\n  (∀ x, (φ x).trace = x.trace) ∧\n  ∀ (u : Matrix.specialUnitaryGroup (Fin 2) ℂ)\n    (x : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ),\n    φ (TraceAnticoherence.spinAction n u * x * (TraceAnticoherence.spinAction n u)ᴴ) =\n      TraceAnticoherence.spinAction n u * φ x * (TraceAnticoherence.spinAction n u)ᴴ\n\n/-- The trace-norm candidate is nondecreasing under all covariant spin channels. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ t : ℕ, 1 ≤ t → t ≤ n →\n    ∀ φ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ →ₗ[ℂ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      TraceAnticoherence.IsCovariantChannel φ →\n    ∀ ρ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 →\n        TraceAnticoherence.anticoherence t ρ ≤ TraceAnticoherence.anticoherence t (φ ρ)\n",
+    "state": "preparing",
+    "target_digest": "4b8f1e710ef74edc362508763b8bdd2822f974691ea4c97fccbd6e7feadd0aa7"
+  },
+  "target_id": "proposition"
+}
